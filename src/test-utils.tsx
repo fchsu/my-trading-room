@@ -1,6 +1,8 @@
-import { render, RenderOptions } from '@testing-library/react'
-import { NextIntlClientProvider } from 'next-intl'
 import React, { ReactNode } from 'react'
+
+import { NextIntlClientProvider } from 'next-intl'
+
+import { RenderOptions, render } from '@testing-library/react'
 
 // Import your messages
 // We use 'require' to avoid async imports in tests or simply mock them

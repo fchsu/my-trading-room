@@ -13,8 +13,10 @@ description: 專案前端技術規範與開發標準 (Frontend Standards)
 - **React**: `v19+` (Use Hook, Server Components)
 - **KLineCharts**: `v9.x` ( **Locked Version** )
 - **I18n**: `next-intl` (Standard library for localization)
-- **Math**: `decimal.js` (Mandatory for financial/trading logic)
-- **Styling**: `TailwindCSS v4`
+  - 使用 `AppLocale` 作為語系型別 (from `@/i18n/routing`)，嚴禁 `any`。
+  - 所有 UI 文字必須抽取至 `messages/*.json`。
+- **Math**: `decimal.js` (Mandatory for ALL financial calculations)
+- **Styling**: `TailwindCSS v4` + `Prettier Plugin` (Auto-sort classes)
 - **Comments**:
   - 程式碼內部註解 (Comments) 與 Docstrings **一律使用英文**。
   - 註解需「去 AI 化」，以人類工程師的視角編寫，簡潔直擊要點。

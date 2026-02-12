@@ -2,7 +2,7 @@
 
 import { useParams } from 'next/navigation'
 
-import { routing, usePathname, useRouter } from '@/i18n/routing'
+import { AppLocale, routing, usePathname, useRouter } from '@/i18n/routing'
 
 const languages = [
   { code: 'en-US', name: 'English', flag: '🇺🇸' },
@@ -18,7 +18,7 @@ export function LocaleSwitcher() {
   const currentLocale = (params.locale as string) || routing.defaultLocale
 
   const handleLanguageChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const newLocale = e.target.value as any
+    const newLocale = e.target.value as AppLocale
     router.replace(pathname, { locale: newLocale })
   }
 

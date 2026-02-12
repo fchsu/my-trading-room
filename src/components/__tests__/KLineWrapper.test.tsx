@@ -1,7 +1,5 @@
-import * as klinecharts from 'klinecharts';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-
-
+import * as klinecharts from 'klinecharts'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { KLineWrapper } from '@/components/charts/KLineWrapper'
 import { renderWithIntl } from '@/test-utils'
