@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom'
 import { cleanup } from '@testing-library/react'
-import { afterEach, vi } from 'vitest'
 import ResizeObserver from 'resize-observer-polyfill'
+import { afterEach, vi } from 'vitest'
 
 // Polyfills
 global.ResizeObserver = ResizeObserver

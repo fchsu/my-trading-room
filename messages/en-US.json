@@ -1,0 +1,21 @@
+{
+  "common": {
+    "title": "Daily Screener",
+    "description": "Top performing stocks and crypto from the last session.",
+    "noData": "No data found for today ({date}).",
+    "seedHint": "Hint: Run <command>{val}</command> if in dev",
+    "failedToLoad": "Failed to load data. Please check console.",
+    "loading": "Loading...",
+    "viewChart": "View Chart",
+    "dailyChart": "Daily Chart",
+    "patternAnalysis": "2B Pattern Analysis",
+    "viewSymbolChart": "View details and K-Line chart for {symbol} ({name})",
+    "stockListLabel": "Stock screening results list",
+    "chartAriaLabel": "K-Line trend and 2B pattern analysis for {symbol}",
+    "volume": "Vol",
+    "unknown": "Unknown"
+  },
+  "strategy": {
+    "brokenBottom": "Broken Bottom (2B Pattern)"
+  }
+}

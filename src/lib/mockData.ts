@@ -28,17 +28,21 @@ export function generateMockKLines(symbol: string): KLineData[] {
     for (let i = 0; i < 50; i++) {
       price += (random() - 0.5) * 2
       candles.push({
-        timestamp: time += 24 * 60 * 60 * 1000,
-        open: price, high: price + 1, low: price - 1, close: price,
-        volume: 500 + random() * 500, turnover: 500
+        timestamp: (time += 24 * 60 * 60 * 1000),
+        open: price,
+        high: price + 1,
+        low: price - 1,
+        close: price,
+        volume: 500 + random() * 500,
+        turnover: 500,
       })
     }
 
     // 2. Construct Pattern Points
     const p0_price = 110
-    const p1_price = 90  // Support
+    const p1_price = 90 // Support
     const p2_price = 105
-    const p3_price = 85  // Fake Breakout
+    const p3_price = 85 // Fake Breakout
     const p4_price = 100 // Strong Rebound
     const current_price = 91 // Retest P1 (within tolerance: 90 * 0.02 = 1.8. |91-90|=1 < 1.8)
 
@@ -52,9 +56,13 @@ export function generateMockKLines(symbol: string): KLineData[] {
       for (let j = 0; j <= steps; j++) {
         const price = start + (end - start) * (j / steps)
         candles.push({
-          timestamp: time += 24 * 60 * 60 * 1000,
-          open: price, high: price + 0.5, low: price - 0.5, close: price,
-          volume: 1000, turnover: 1000
+          timestamp: (time += 24 * 60 * 60 * 1000),
+          open: price,
+          high: price + 0.5,
+          low: price - 0.5,
+          close: price,
+          volume: 1000,
+          turnover: 1000,
         })
       }
     }
@@ -64,9 +72,13 @@ export function generateMockKLines(symbol: string): KLineData[] {
     for (let i = 0; i < 100; i++) {
       price += (random() - 0.5) * 5
       candles.push({
-        timestamp: time += 24 * 60 * 60 * 1000,
-        open: price, high: price + 1, low: price - 1, close: price,
-        volume: 500, turnover: 500
+        timestamp: (time += 24 * 60 * 60 * 1000),
+        open: price,
+        high: price + 1,
+        low: price - 1,
+        close: price,
+        volume: 500,
+        turnover: 500,
       })
     }
   }

@@ -1,0 +1,21 @@
+{
+  "common": {
+    "title": "デイリースクリーナー",
+    "description": "前セッションで最もパフォーマンスの高い株式と暗号資産。",
+    "noData": "本日 ({date}) のデータは見つかりませんでした。",
+    "seedHint": "ヒント：開発環境の場合は <command>{val}</command> を実行してください",
+    "failedToLoad": "データの読み込みに失敗しました。コンソールを確認してください。",
+    "loading": "読み込み中...",
+    "viewChart": "チャートを表示",
+    "dailyChart": "日足チャート",
+    "patternAnalysis": "2Bパターン分析",
+    "viewSymbolChart": "{symbol} ({name}) の詳細なK線チャートと分析を表示します",
+    "stockListLabel": "銘柄スクリーニング結果リスト",
+    "chartAriaLabel": "{symbol} のK線トレンドと2Bパターンの分析",
+    "volume": "出来高",
+    "unknown": "不明"
+  },
+  "strategy": {
+    "brokenBottom": "2Bパターン (ブロークンボトム)"
+  }
+}

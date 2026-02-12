@@ -27,55 +27,55 @@ export enum OrderStatus {
 }
 
 export interface TickerInfo {
-  symbol: string;
-  name: string;
-  market: MarketType;
-  sector?: string;
-  is_active: boolean;
-  last_updated_at: string;
+  symbol: string
+  name: string
+  market: MarketType
+  sector?: string
+  is_active: boolean
+  last_updated_at: string
 }
 
 export interface DailyAnalysis {
-  id: string;
-  ticker: string;
-  market: MarketType;
-  date: string;
-  close_price: number;
-  change_percent: number;
-  volume: number;
-  market_cap?: number;
-  strategy_tags?: string[];
-  created_at: string;
+  id: string
+  ticker: string
+  market: MarketType
+  date: string
+  close_price: number
+  change_percent: number
+  volume: number
+  market_cap?: number
+  strategy_tags?: string[]
+  created_at: string
 }
 
 export interface Order {
-  id: string;
-  user_id: string;
-  symbol: string;
-  side: OrderSide;
-  type: OrderType;
-  price: string;
-  quantity: string;
-  status: OrderStatus;
-  filled_average_price?: string;
-  created_at: string;
+  id: string
+  user_id: string
+  symbol: string
+  side: OrderSide
+  type: OrderType
+  price: string
+  quantity: string
+  status: OrderStatus
+  filled_average_price?: string
+  created_at: string
 }
 
 export interface Position {
-  id: string;
-  user_id: string;
-  symbol: string;
-  side: OrderSide;
-  avg_entry_price: string;
-  quantity: string;
-  updated_at: string;
+  id: string
+  user_id: string
+  symbol: string
+  side: OrderSide
+  avg_entry_price: string
+  quantity: string
+  updated_at: string
 }
 
 export interface StockCardData {
-  symbol: string;
-  name: string;
-  price: number;
-  change: number;
-  volumeStr: string;
-  tags: string[];
+  symbol: string
+  name: string
+  price: number
+  change: number
+  volumeStr: string
+  tags: string[]
 }

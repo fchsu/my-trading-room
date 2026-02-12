@@ -1,0 +1,21 @@
+{
+  "common": {
+    "title": "每日篩選器",
+    "description": "昨日表現最佳的股票與加密貨幣統計。",
+    "noData": "今日 ({date}) 尚無資料。",
+    "seedHint": "提示：開發環境請執行 <command>{val}</command>",
+    "failedToLoad": "載入失敗，請檢查主控台訊息。",
+    "loading": "載入中...",
+    "viewChart": "查看圖表",
+    "dailyChart": "日線圖",
+    "patternAnalysis": "2B 型態分析",
+    "viewSymbolChart": "查看 {symbol} ({name}) 的詳細 K 線圖與分析",
+    "stockListLabel": "股票篩選結果列表",
+    "chartAriaLabel": "{symbol} 的 K 線走勢圖與 2B 型態分析",
+    "volume": "成交量",
+    "unknown": "未知"
+  },
+  "strategy": {
+    "brokenBottom": "破底翻 (2B 型態)"
+  }
+}

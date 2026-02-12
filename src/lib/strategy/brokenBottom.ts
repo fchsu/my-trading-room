@@ -1,5 +1,8 @@
 import { KLineData } from 'klinecharts'
 
+/**
+ * Pivot point structure for high/low points.
+ */
 export interface Pivot {
   index: number
   price: number
@@ -7,6 +10,9 @@ export interface Pivot {
   timestamp: number
 }
 
+/**
+ * Strategy screening result.
+ */
 export interface ScreenResult {
   symbol: string
   matched: boolean
@@ -20,15 +26,16 @@ export interface ScreenResult {
   }
 }
 
+/**
+ * Strategy configuration parameters.
+ */
 const CONFIG = {
-  zigzagDepth: 3, // High/Low must be extreme of +/- 3 candles
-  retestTolerance: 0.02 // 2% tolerance for re-testing P1
+  zigzagDepth: 3, // Pivot must be extreme of +/- 3 candles
+  retestTolerance: 0.02, // 2% tolerance for re-testing P1 support
 }
 
 /**
- * Finds pivots (High/Low points) using a ZigZag-like approach.
- * A High is defined if High[i] is the highest among [i-depth, i+depth].
- * A Low is defined if Low[i] is the lowest among [i-depth, i+depth].
+ * Identifies high/low pivots using a ZigZag-style algorithm.
  */
 export function findPivots(candles: KLineData[], depth: number = CONFIG.zigzagDepth): Pivot[] {
   const pivots: Pivot[] = []
@@ -151,7 +158,13 @@ export function analyzeStock(symbol: string, candles: KLineData[]): ScreenResult
   }
 
   // 4. Validate Pattern Structure Types
-  if (p4.type !== 'HIGH' || p3.type !== 'LOW' || p2.type !== 'HIGH' || p1.type !== 'LOW' || p0.type !== 'HIGH') {
+  if (
+    p4.type !== 'HIGH' ||
+    p3.type !== 'LOW' ||
+    p2.type !== 'HIGH' ||
+    p1.type !== 'LOW' ||
+    p0.type !== 'HIGH'
+  ) {
     result.reason.push('Pivot types mismatch (Expect ...H-L-H-L-H...)')
     return result
   }
@@ -212,7 +225,7 @@ export function analyzeStock(symbol: string, candles: KLineData[]): ScreenResult
     currentPrice,
     p1_support: supportPrice,
     p3_fake_breakout: p3.price,
-    p4_rebound: p4.price
+    p4_rebound: p4.price,
   }
 
   return result
