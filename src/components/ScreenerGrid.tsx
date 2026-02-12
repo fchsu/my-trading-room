@@ -1,61 +1,62 @@
-
 'use client'
 
 import { useState } from 'react'
+
+import { useTranslations } from 'next-intl'
+
+import { StockCard } from '@/components/StockCard'
+import { KLineWrapper } from '@/components/charts/KLineWrapper'
 import {
-	Dialog,
-	DialogContent,
-	DialogHeader,
-	DialogTitle,
-	DialogDescription
-} from "@/components/ui/dialog"
-import { StockCard } from "@/components/StockCard"
-import { KLineWrapper } from "@/components/charts/KLineWrapper"
-import { StockCardData } from "@/types"
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
+import { StockCardData } from '@/types'
 
 interface ScreenerGridProps {
-	items: StockCardData[]
+  items: StockCardData[]
 }
 
-export function ScreenerGrid({ items }: ScreenerGridProps) {
-	const [selectedSymbol, setSelectedSymbol] = useState<string | null>(null)
+export function ScreenerGrid({ items: stocks }: ScreenerGridProps) {
+  const t = useTranslations('common')
+  const [selectedSymbol, setSelectedSymbol] = useState<string | null>(null)
 
-	const selectedItem = items.find(i => i.symbol === selectedSymbol)
+  const selectedStock = stocks.find((s) => s.symbol === selectedSymbol)
 
-	return (
-		<>
-			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 p-4">
-				{items.map((item) => (
-					<StockCard
-						key={item.symbol}
-						data={item}
-						onClick={setSelectedSymbol}
-					/>
-				))}
-			</div>
+  return (
+    <section className="px-4 pb-12" aria-label={t('stockListLabel')}>
+      <div
+        className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+        role="list"
+      >
+        {stocks.map((stock) => (
+          <div key={stock.symbol} role="listitem">
+            <StockCard data={stock} onClick={setSelectedSymbol} />
+          </div>
+        ))}
+      </div>
 
-			{/* TODO: For stock, we don't have real-time data, so it shouldn't show the dialog */}
-			{/* TODO: For crypto, if it includes in the daily_analysis table, we should show the kline by Binance WebSocket */}
-			<Dialog open={!!selectedSymbol} onOpenChange={(open) => !open && setSelectedSymbol(null)}>
-				<DialogContent className="max-w-4xl h-[600px] flex flex-col">
-					<DialogHeader>
-						<DialogTitle className="flex items-center gap-2">
-							{selectedItem?.name}
-							<span className="text-muted-foreground text-sm">({selectedItem?.symbol})</span>
-						</DialogTitle>
-						<DialogDescription>
-							Daily Chart
-						</DialogDescription>
-					</DialogHeader>
+      <Dialog open={!!selectedSymbol} onOpenChange={(open) => !open && setSelectedSymbol(null)}>
+        <DialogContent className="flex h-[80vh] max-w-4xl flex-col p-4">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-xl">
+              {selectedStock?.name}
+              <span className="text-muted-foreground text-sm font-normal">
+                ({selectedStock?.symbol})
+              </span>
+            </DialogTitle>
+            <DialogDescription>
+              {t('dailyChart')} - {t('patternAnalysis')}
+            </DialogDescription>
+          </DialogHeader>
 
-					<div className="flex-1 w-full min-h-0 bg-background border rounded-md overflow-hidden">
-						{/* Prevent unnecessary API calls by conditionally rendering the KLine chart */}
-						{selectedSymbol && (
-							<KLineWrapper symbol={selectedSymbol} />
-						)}
-					</div>
-				</DialogContent>
-			</Dialog>
-		</>
-	)
+          <div className="bg-background mt-4 min-h-0 w-full flex-1 overflow-hidden rounded-lg border">
+            {selectedSymbol && <KLineWrapper symbol={selectedSymbol} />}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </section>
+  )
 }

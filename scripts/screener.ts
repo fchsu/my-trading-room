@@ -1,8 +1,9 @@
 import { createClient } from '@supabase/supabase-js'
 import dotenv from 'dotenv'
 import path from 'path'
-import { analyzeStock } from '../src/lib/strategy/brokenBottom'
+
 import { generateMockKLines } from '../src/lib/mockData'
+import { analyzeStock } from '../src/lib/strategy/brokenBottom'
 
 // Helper to load .env.local
 dotenv.config({ path: path.resolve(process.cwd(), '.env.local') })
@@ -46,17 +47,18 @@ async function runScreener() {
       console.log(`✅ MATCH: ${ticker.symbol} fits 2B Pattern!`)
 
       // 4. Update Daily Analysis in Supabase
-      const { error: updateError } = await supabase
-        .from('daily_analysis')
-        .upsert({
+      const { error: updateError } = await supabase.from('daily_analysis').upsert(
+        {
           ticker: ticker.symbol,
           market: ticker.market,
           date: today,
           close_price: candles[candles.length - 1].close,
           change_percent: 0, // Mocked for now
           volume: candles[candles.length - 1].volume,
-          strategy_tags: ['BROKEN_BOTTOM']
-        }, { onConflict: 'ticker,date' })
+          strategy_tags: ['BROKEN_BOTTOM'],
+        },
+        { onConflict: 'ticker,date' },
+      )
 
       if (updateError) {
         console.error(`Error updating analysis for ${ticker.symbol}:`, updateError)
@@ -65,17 +67,18 @@ async function runScreener() {
       console.log(`❌ ${ticker.symbol}: ${result.reason.join(', ')}`)
 
       // Clear strategy tags for non-matching stocks to remove them from previous results
-      const { error: clearError } = await supabase
-        .from('daily_analysis')
-        .upsert({
+      const { error: clearError } = await supabase.from('daily_analysis').upsert(
+        {
           ticker: ticker.symbol,
           market: ticker.market,
           date: today,
           close_price: candles[candles.length - 1].close,
           change_percent: 0,
           volume: candles[candles.length - 1].volume,
-          strategy_tags: [] // CLEAR TAGS
-        }, { onConflict: 'ticker,date' })
+          strategy_tags: [], // CLEAR TAGS
+        },
+        { onConflict: 'ticker,date' },
+      )
 
       if (clearError) {
         console.error(`Error clearing tags for ${ticker.symbol}:`, clearError)

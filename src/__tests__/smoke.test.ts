@@ -1,8 +1,7 @@
-
-import { describe, it, expect } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
 describe('Smoke Test', () => {
-    it('should pass', () => {
-        expect(true).toBe(true)
-    })
+  it('should pass', () => {
+    expect(true).toBe(true)
+  })
 })

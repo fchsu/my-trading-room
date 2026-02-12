@@ -1,6 +1,7 @@
-import { describe, it, expect } from 'vitest'
-import { analyzeStock } from '@/lib/strategy/brokenBottom'
 import { KLineData } from 'klinecharts'
+import { describe, expect, it } from 'vitest'
+
+import { analyzeStock } from '@/lib/strategy/brokenBottom'
 
 // Helper to generate simple candles
 // Using exact price for High/Low/Close to ensure assertions are precise
@@ -12,7 +13,7 @@ function createCandle(i: number, price: number): KLineData {
     low: price,
     close: price,
     volume: 1000,
-    turnover: 1000
+    turnover: 1000,
   }
 }
 
@@ -37,7 +38,6 @@ function generatePattern(pivots: number[]): KLineData[] {
 }
 
 describe('Strategy: brokenBottom (2B Pattern)', () => {
-
   // P0(H) -> P1(L) -> P2(H) -> P3(L) -> P4(H) -> Current
   // P1 = Support = 100
   // P3 = Fakeout = 95 ( < 100)
@@ -49,7 +49,7 @@ describe('Strategy: brokenBottom (2B Pattern)', () => {
     const p0 = 120
     const p1 = 100 // Support
     const p2 = 115
-    const p3 = 95  // Fake Breakout
+    const p3 = 95 // Fake Breakout
     const p4 = 110 // Reclaim
     const current = 101 // Retest
 
@@ -69,7 +69,7 @@ describe('Strategy: brokenBottom (2B Pattern)', () => {
 
     // Check pivot sequence logic
     expect(result.debugInfo?.pivots[1].price).toBe(100) // P1
-    expect(result.debugInfo?.pivots[3].price).toBe(95)  // P3
+    expect(result.debugInfo?.pivots[3].price).toBe(95) // P3
   })
 
   it('identifies 2B pattern with formed P5 (Low)', () => {
@@ -88,14 +88,14 @@ describe('Strategy: brokenBottom (2B Pattern)', () => {
 
   it('fails if P5 is present but outside tolerance', () => {
     // P5 = 97 ( < 100 - 2% ), too low
-    // While Current = 101 (Valid retest). 
+    // While Current = 101 (Valid retest).
     // This forces the logic to pass "Current Price" check but fail "P5" check.
     const data = generatePattern([110, 120, 100, 115, 95, 110, 97, 101])
 
     const result = analyzeStock('P5-FAIL', data)
 
     expect(result.matched).toBe(false)
-    expect(result.reason.some(r => r.includes('P5 Low not touching support'))).toBe(true)
+    expect(result.reason.some((r) => r.includes('P5 Low not touching support'))).toBe(true)
   })
 
   it('fails if P3 does not break P1 (W Bottom)', () => {
@@ -103,7 +103,7 @@ describe('Strategy: brokenBottom (2B Pattern)', () => {
     const data = generatePattern([110, 120, 100, 115, 100, 110, 101])
     const result = analyzeStock('W-BOTTOM', data)
     expect(result.matched).toBe(false)
-    expect(result.reason.some(r => r.includes('No fake breakout'))).toBe(true)
+    expect(result.reason.some((r) => r.includes('No fake breakout'))).toBe(true)
   })
 
   it('fails if P4 does not reclaim P1 (Weak Rebound)', () => {
@@ -111,7 +111,7 @@ describe('Strategy: brokenBottom (2B Pattern)', () => {
     const data = generatePattern([110, 120, 100, 115, 95, 98, 96])
     const result = analyzeStock('WEAK', data)
     expect(result.matched).toBe(false)
-    expect(result.reason.some(r => r.includes('Weak rebound'))).toBe(true)
+    expect(result.reason.some((r) => r.includes('Weak rebound'))).toBe(true)
   })
 
   it('fails if current price is chasing high ( > P4)', () => {
@@ -120,7 +120,7 @@ describe('Strategy: brokenBottom (2B Pattern)', () => {
     const data = generatePattern([110, 120, 100, 115, 95, 110, 108, 112])
     const result = analyzeStock('CHASE', data)
     expect(result.matched).toBe(false)
-    expect(result.reason.some(r => r.includes('Price too high'))).toBe(true)
+    expect(result.reason.some((r) => r.includes('Price too high'))).toBe(true)
   })
 
   it('fails if current price is too far from support ( > Tolerance)', () => {
@@ -128,8 +128,6 @@ describe('Strategy: brokenBottom (2B Pattern)', () => {
     const data = generatePattern([110, 120, 100, 115, 95, 110, 105])
     const result = analyzeStock('FAR', data)
     expect(result.matched).toBe(false)
-    expect(result.reason.some(r => r.includes('Price not close enough'))).toBe(true)
+    expect(result.reason.some((r) => r.includes('Price not close enough'))).toBe(true)
   })
-
 })
-

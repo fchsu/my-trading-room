@@ -1,13 +1,12 @@
-
 /**
  * @file vitest.config.mts
  * @description Configuration for Vitest unit testing framework.
  * Sets up React environment and path aliases.
  */
-import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
-import tsconfigPaths from 'vite-tsconfig-paths'
 import path from 'path'
+import tsconfigPaths from 'vite-tsconfig-paths'
+import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   plugins: [react(), tsconfigPaths()],
@@ -21,7 +20,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
       reportsDirectory: './test-report/coverage',
-      exclude: ['node_modules/', 'src/__tests__/', 'src/__mocks__/']
+      exclude: ['node_modules/', 'src/__tests__/', 'src/__mocks__/'],
     },
     alias: {
       '@': path.resolve(__dirname, './src'),
